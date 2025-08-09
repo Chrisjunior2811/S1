@@ -60,6 +60,7 @@ public class MessageStorage {
                 jsonMessage.put("recipient", message.getRecipient());
                 jsonMessage.put("content", message.getContent());
                 jsonMessage.put("contentHash", message.getContentHash());
+                jsonMessage.put("status", message.getStatus());
                 
                 // Add this message to the array
                 jsonMessages.add(jsonMessage);
@@ -95,16 +96,23 @@ public class MessageStorage {
                 messages.clear();
                 
                 // Load each message from the JSON array
-                for (Object jsonMessage : jsonMessages) {
-                    JSONObject messageObj = (JSONObject) jsonMessage;
+                for (Object jsonMessageObj : jsonMessages) {
+                    JSONObject messageObj = (JSONObject) jsonMessageObj;
                     
                     // Extract message properties
                     int messageNumber = ((Long) messageObj.get("messageNumber")).intValue();
                     String recipient = (String) messageObj.get("recipient");
                     String content = (String) messageObj.get("content");
+                    String status = (String) messageObj.get("status");
                     
                     // Create a new Message object and add it to the list
                     Message message = new Message(messageNumber, recipient, content);
+                    
+                    // Set the status if it exists in the JSON
+                    if (status != null) {
+                        message.setStatus(status);
+                    }
+                    
                     messages.add(message);
                 }
                 return true;
@@ -112,6 +120,7 @@ public class MessageStorage {
         } catch (IOException | ParseException e) {
             // File might not exist yet or could have invalid format
             // This is expected on first run, so we'll just start with an empty list
+            System.out.println("Could not load messages (this is normal on first run): " + e.getMessage());
             return false;
         }
     }
@@ -133,5 +142,35 @@ public class MessageStorage {
             }
             return maxNumber + 1;
         }
+    }
+    
+    /**
+     * Get messages by status
+     * @param status The status to filter by
+     * @return List of messages with the specified status
+     */
+    public List<Message> getMessagesByStatus(String status) {
+        List<Message> filteredMessages = new ArrayList<>();
+        for (Message message : messages) {
+            if (status.equals(message.getStatus())) {
+                filteredMessages.add(message);
+            }
+        }
+        return filteredMessages;
+    }
+    
+    /**
+     * Get messages by recipient
+     * @param recipient The recipient to search for
+     * @return List of messages for the specified recipient
+     */
+    public List<Message> getMessagesByRecipient(String recipient) {
+        List<Message> filteredMessages = new ArrayList<>();
+        for (Message message : messages) {
+            if (message.getRecipient().toLowerCase().contains(recipient.toLowerCase())) {
+                filteredMessages.add(message);
+            }
+        }
+        return filteredMessages;
     }
 }

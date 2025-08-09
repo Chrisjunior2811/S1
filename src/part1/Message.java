@@ -15,6 +15,7 @@ public class Message {
     private String recipient;    // Recipient of the message
     private String content;      // Content of the message (max 250 chars)
     private String contentHash;  // SHA-256 hash of the message content
+    private String status;       // Status of the message (Sent, Stored, Discarded)
     
     /**
      * Constructor for creating a new message
@@ -26,6 +27,7 @@ public class Message {
         this.messageId = generateMessageId();
         this.messageNumber = messageNumber;
         this.recipient = recipient;
+        this.status = "Created"; // Default status
         
         // Limit content to 250 characters
         if (content.length() > 250) {
@@ -112,6 +114,21 @@ public class Message {
     }
     
     /**
+     * @return The status of the message
+     */
+    public String getStatus() {
+        return status;
+    }
+    
+    /**
+     * Sets the status of the message
+     * @param status The new status (Sent, Stored, Discarded, etc.)
+     */
+    public void setStatus(String status) {
+        this.status = status;
+    }
+    
+    /**
      * Converts the message to a string representation
      * @return A formatted string containing all message information
      */
@@ -121,6 +138,7 @@ public class Message {
                "\nID: " + messageId + 
                "\nTo: " + recipient +
                "\nContent: " + content +
+               "\nStatus: " + status +
                "\nContent Hash: " + contentHash.substring(0, 15) + "...";
     }
 }

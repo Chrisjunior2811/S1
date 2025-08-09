@@ -12,6 +12,12 @@ import java.awt.event.ActionListener;
  * Assignment:PART2 CONTINUES
  */
 public class Welcome extends javax.swing.JFrame {
+private String[] developers = new String[100];
+    private String[] taskNames = new String[100];
+    private String[] taskIDs = new String[100];
+    private int[] taskDurations = new int[100];
+    private String[] taskStatuses = new String[100];
+    private int taskCounter = 0; // Counter to track task numbers
 
     /**
      * Creates new form Welcome
